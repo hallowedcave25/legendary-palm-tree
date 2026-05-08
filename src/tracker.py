@@ -165,9 +165,18 @@ def track_markers(image_dir, frame_step=1, max_frames=None):
         gray = cv2.imread(path, cv2.IMREAD_GRAYSCALE)
         if gray is None: continue
 
+        # 1. Apply Global Rotation first
+        rotation = params.get("rotation", 0) if params else 0
+        if rotation != 0:
+            img_h, img_w = gray.shape[:2]
+            center = (img_w // 2, img_h // 2)
+            rot_matrix = cv2.getRotationMatrix2D(center, rotation, 1.0)
+            gray = cv2.warpAffine(gray, rot_matrix, (img_w, img_h))
+
+        # 2. Crop the ROI from the rotated image
         if roi and roi[2] > 0 and roi[3] > 0:
             x0, y0, w, h = roi
-            img_h, img_w = gray.shape
+            img_h, img_w = gray.shape[:2]
             x0, y0 = max(0, x0), max(0, y0)
             w = min(w, img_w - x0)
             h = min(h, img_h - y0)
@@ -176,14 +185,6 @@ def track_markers(image_dir, frame_step=1, max_frames=None):
         else:
             crop = gray
             offset_x, offset_y = 0, 0
-
-        # Apply Rotation if defined in params
-        rotation = params.get("rotation", 0) if params else 0
-        if rotation != 0:
-            h_crop, w_crop = crop.shape[:2]
-            center = (w_crop // 2, h_crop // 2)
-            rot_matrix = cv2.getRotationMatrix2D(center, rotation, 1.0)
-            crop = cv2.warpAffine(crop, rot_matrix, (w_crop, h_crop))
 
         detected = detect_markers(crop, params=params)
         det_count = len(detected) if detected else 0
