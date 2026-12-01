@@ -1,0 +1,72 @@
+# Secrets, environment variables, and keys
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*secret*
+*credentials*
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# App runtime state, local settings, and logs
+.optical_strain_tracker/
+settings.json
+*.log
+logs/
+
+# Datasets, rig configs, and analysis outputs
+results/
+data/
+datasets/
+dataset/
+contours*/
+config.dat
+config1.dat
+config.json
+run_settings.json
+strain_data.csv
+strain_summary.png
+contour_frame_*.png
+*.tif
+*.tiff
+*.bmp
+
+# Flet / desktop cache
+.flet/
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
